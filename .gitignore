@@ -1,15 +1,17 @@
+# Large binaries / checkpoints / exported data
+experiments/*/checkpoint/
+saved_data/
+"orignal data"/
+*.pth
+*.npz
+*.mif
+*.zip
+# dev / env
 .env
 env/
 .venv/
 venv/
 __pycache__/
 *.pyc
-data/
-*.nii
-*.nii.gz
-*.mgh
-*.mgz
-*.tar.gz
-*.zip
 .DS_Store
 .vscode/
