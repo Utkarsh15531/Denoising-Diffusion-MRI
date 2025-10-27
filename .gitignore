@@ -1,0 +1,15 @@
+.env
+env/
+.venv/
+venv/
+__pycache__/
+*.pyc
+data/
+*.nii
+*.nii.gz
+*.mgh
+*.mgz
+*.tar.gz
+*.zip
+.DS_Store
+.vscode/

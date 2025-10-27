@@ -13,8 +13,8 @@
     },
     "datasets": {
         "train": {
-            "name": "hardi",
-            "dataroot": null, // **UPDATE THIS TO THE PATH OF THE FILE** e.g. ".../data/HARDI150.nii.gz"
+            "name": "data",
+            "dataroot": "../../Soma/data/Original_Data/100610/T1w/Diffusion/converted_1.5T_to_3T_20251013_170934/data_3T_restored.nii.gz", // **UPDATE THIS TO THE PATH OF THE FILE** e.g. ".../data/HARDI150.nii.gz"
             "valid_mask": [10,160],
             "phase": "train",
             "padding": 3,
@@ -26,8 +26,8 @@
             "use_shuffle": true
         },
         "val": {
-            "name": "hardi",
-            "dataroot": null,  // **UPDATE THIS TO THE PATH OF THE FILE** e.g. ".../data/HARDI150.nii.gz"
+            "name": "data",
+            "dataroot": "../../Soma/data/Original_Data/100610/T1w/Diffusion/converted_1.5T_to_3T_20251013_170934/data_3T_restored.nii.gz",  // **UPDATE THIS TO THE PATH OF THE FILE** e.g. ".../data/HARDI150.nii.gz"
             "valid_mask": [10,160],
             "phase": "val",
             "padding": 3,
@@ -98,7 +98,7 @@
     },
     // for Phase1
     "noise_model": {
-        "resume_state": null, // **UPDATE THIS TO THE PATH OF PHASE1 TRAINED NOISE MODEL** e.g. ".../experiments/sb_1_noisemodel/checkpoint/latest"
+        "resume_state": "experiments/hardi150_noisemodel_251014_043156/checkpoint/latest", // **UPDATE THIS TO THE PATH OF PHASE1 TRAINED NOISE MODEL** e.g. ".../experiments/sb_1_noisemodel/checkpoint/latest"
         "drop_rate": 0.0,
         "unet": {
             "in_channel": 2,
@@ -132,5 +132,5 @@
             "lr": 1e-4
         }
     },
-    "stage2_file": null // **UPDATE THIS TO THE PATH OF PHASE2 MATCHED FILE** 
+    "stage2_file": "1.5T_to_3T.txt" // **UPDATE THIS TO THE PATH OF PHASE2 MATCHED FILE** 
 }
