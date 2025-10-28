@@ -1,17 +1,64 @@
-# Large binaries / checkpoints / exported data
-experiments/*/checkpoint/
+cat << EOF > .gitignore
+# ====================================
+# 1. LARGE DATA & CHECKPOINTS (CRITICAL)
+# ====================================
+# These are the directories/files that make your repository too big.
+# Ensure the folder names match exactly what's in your DDM2 directory.
+
+# Exclude the folders where the original/raw data is stored
+orignal data/
+DDM2_large_files/
+
+# Exclude saved models, weights, and experimental results
 saved_data/
-"orignal data"/
-*.pth
-*.npz
-*.mif
-*.zip
-# dev / env
+experiments/
+results/
+logs/
+
+# Exclude large binary file extensions
+*.pth        # PyTorch model weights
+*.pt
+*.npz        # NumPy compressed arrays
+*.hdf5
+*.h5
+*.nii.gz     # Common medical imaging format (e.g., in orignal data/)
+*.mif        # Another imaging format (e.g., in orignal data/)
+*.zip        # General zip archives
+*.tgz
+*.tar.gz
+
+# ====================================
+# 2. PYTHON ENVIRONMENT & BUILD ARTIFACTS
+# ====================================
+# Virtual Environment directories
 .env
 env/
 .venv/
 venv/
+
+# Byte-compiled files and cache
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Development and packaging files
+dist/
+build/
+*.egg-info/
+.coverage
+
+# ====================================
+# 3. OPERATING SYSTEM / EDITOR
+# ====================================
+# macOS files
 .DS_Store
-.vscode/
+
+# Windows files
+Thumbs.db
+
+# Common Editor specific directories
+.vscode/        # VSCode settings (often project-specific)
+.idea/          # PyCharm/IntelliJ settings
+EOF
+
+After running this command, simply run `git add .` and `git commit` to finalize your repository setup!
